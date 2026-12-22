@@ -1,0 +1,38 @@
+name: Build 48 Laws Offline APK
+on:
+  push:
+    paths:
+      - '48-laws/**'
+      - 'android-offline/**'
+      - '.github/workflows/build-48-laws-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Bundle the website as offline assets
+        run: |
+          mkdir -p android-offline/app/src/main/assets/site
+          cp 48-laws/index.html 48-laws/styles.css 48-laws/app.js android-offline/app/src/main/assets/site/
+          sed -i '1{/^@import url/d;}' android-offline/app/src/main/assets/site/styles.css
+      - name: Build debug APK
+        working-directory: android-offline
+        run: gradle --no-daemon assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: 48-laws-offline-apk
+          path: android-offline/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
