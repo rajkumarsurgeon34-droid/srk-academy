@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11100f"><meta name="description" content="An interactive study companion for the 48 Laws of Power: explanations, practical examples, reflections and progress tracking.">
+<title>The 48 Laws of Power — Study Companion</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">48</span><span>THE STRATEGIC<br><b>STUDY COMPANION</b></span></a><nav><a href="#library">The Laws</a><a href="#study">Study plan</a><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button></nav></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">A PRACTICAL GUIDE TO POWER & HUMAN BEHAVIOUR</div><h1>Understand power.<br><em>Master yourself.</em></h1><p>Explore all 48 laws through plain-language explanations, practical examples, reflection prompts and a structured learning path.</p><div class="hero-actions"><a class="primary" href="#library">Explore the 48 laws <span>↗</span></a><a class="secondary" href="#study">View study plan</a></div><div class="hero-meta"><span>48 LAWS</span><i></i><span>9 PARTS</span><i></i><span>SELF-PACED</span></div></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-number">48</div><div class="hero-caption">POWER IS<br><b>UNDERSTANDING</b></div></div></section>
+<section class="stats"><div><strong id="doneCount">0</strong><span>LAWS COMPLETED</span></div><div><strong>48</strong><span>LESSONS</span></div><div><strong id="savedCount">0</strong><span>BOOKMARKED</span></div><div><strong id="progressPct">0%</strong><span>YOUR PROGRESS</span></div></section>
+<section class="section-head" id="library"><div><div class="eyebrow">THE COMPLETE COLLECTION</div><h2>Explore the laws</h2><p>Choose a law to study its meaning, psychology, examples and practical application.</p></div><div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search laws or topics…" aria-label="Search laws"></div></section>
+<div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="all">All 48</button><button class="filter" data-filter="completed">Completed</button><button class="filter" data-filter="saved">Bookmarked</button></div><label class="sort-label">SORT <select id="sort"><option value="number">Law number</option><option value="az">A–Z</option></select></label></div>
+<div id="lawGrid" class="law-grid"></div><div id="empty" class="empty hidden">No laws match your search. Try another keyword.</div>
+<section class="study-section" id="study"><div class="eyebrow">TURN READING INTO PRACTICE</div><h2>Your study plan</h2><p>Study five laws at a time. Reflect on the ideas and apply the ethical lessons to real situations.</p><div class="plan-grid" id="planGrid"></div></section>
+<section class="principles"><div class="eyebrow">THE BIGGER PICTURE</div><h2>Power begins with self-mastery.</h2><div class="principle-grid"><article><b>01</b><h3>Understand people</h3><p>Recognise motivations, incentives and different perspectives.</p></article><article><b>02</b><h3>Protect your integrity</h3><p>Build credibility through consistency, honesty and accountability.</p></article><article><b>03</b><h3>Think strategically</h3><p>Consider timing, consequences, resources and alternatives.</p></article><article><b>04</b><h3>Stay adaptable</h3><p>Change your methods when circumstances change; keep your values.</p></article></div></section>
+</main>
+<footer><span>THE STRATEGIC STUDY COMPANION</span><span>Study critically. Apply ethically.</span></footer>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-backdrop" data-close></div><article class="modal-panel"><button class="close" data-close aria-label="Close">×</button><div id="modalBody"></div></article></div>
+<script src="./app.js"></script>
+</body></html>
